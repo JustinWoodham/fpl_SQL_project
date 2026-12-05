@@ -47,7 +47,7 @@ FROM value as v
 JOIN top_3_teams as ef
 ON v.team_id = ef.team_id
 WHERE ef.teams_with_easiest_fixtures <= 3
-ORDER BY ef.avg_difficulty_next_5, form DESC, CASE v.position 
+ORDER BY ef.avg_difficulty_next_5, ef.team_id, form DESC, CASE v.position 
     WHEN 'Attacker' THEN 1
     WHEN 'Midfielder' THEN 2
     WHEN 'Defender' THEN 3
